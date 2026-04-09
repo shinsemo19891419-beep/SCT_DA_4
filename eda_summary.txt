@@ -1,0 +1,18 @@
+MARKETING CAMPAIGN EDA — KEY FINDINGS
+==================================================
+
+Total Campaigns Analyzed : 1200
+Total Marketing Spend    : $182,903
+Total Revenue Generated  : $877,537
+Average ROI              : 385.2%
+Average CTR              : 7.15%
+Average CVR              : 7.99%
+Best Performing Channel  : Search (604% ROI)
+
+BUDGET RECOMMENDATION
+--------------------------------------------------
+  Search          Avg ROI:    604%  Current:  29.3%  Recommended:  35%
+  Email           Avg ROI:    447%  Current:   3.3%  Recommended:  25%
+  Influencer      Avg ROI:    355%  Current:  24.2%  Recommended:  20%
+  Social_Media    Avg ROI:    273%  Current:  34.5%  Recommended:  12%
+  Display         Avg ROI:    152%  Current:   8.7%  Recommended:   8%

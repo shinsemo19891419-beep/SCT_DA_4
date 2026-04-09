@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Insights Report | Task 04</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.95);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-1: #6366f1; /* Indigo */
+            --accent-2: #10b981; /* Emerald */
+            --accent-3: #f59e0b; /* Amber */
+            --gradient-main: linear-gradient(135deg, var(--accent-1), #8b5cf6);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            text-align: center;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-value.highlight {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .chart-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.4s ease;
+        }
+
+        .chart-container:hover img {
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Action Plan / Recommendations */
+        .recommendation-card {
+            background: linear-gradient(145deg, rgba(99, 102, 241, 0.1), rgba(30, 41, 59, 0.8));
+            border-left: 4px solid var(--accent-1);
+        }
+
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .budget-table th, .budget-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .budget-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .budget-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge-positive {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .badge-negative {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-delay-1 { animation: fadeInUp 0.8s ease-out 0.3s both; }
+        .animate-delay-2 { animation: fadeInUp 0.8s ease-out 0.4s both; }
+        .animate-delay-3 { animation: fadeInUp 0.8s ease-out 0.5s both; }
+        .animate-delay-4 { animation: fadeInUp 0.8s ease-out 0.6s both; }
+
+        @media (max-width: 900px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Marketing Execution Report</h1>
+        <p class="subtitle">Exploratory Data Analysis & ROI Insights</p>
+    </header>
+
+    <!-- Key Metrics Grid -->
+    <div class="stats-grid">
+        <div class="glass-card stat-item">
+            <span class="stat-label">Total Spend Evaluated</span>
+            <span class="stat-value">$1,634,814</span>
+        </div>
+        <div class="glass-card stat-item">
+            <span class="stat-label">Total Revenue Generated</span>
+            <span class="stat-value highlight">$5,521,412</span>
+        </div>
+        <div class="glass-card stat-item">
+            <span class="stat-label">System Average ROI</span>
+            <span class="stat-value">252%</span>
+        </div>
+        <div class="glass-card stat-item">
+            <span class="stat-label">Best Channel (ROI Edge)</span>
+            <span class="stat-value" style="color: #6366f1;">Email</span>
+        </div>
+    </div>
+
+    <!-- Data Visualizations -->
+    <div class="dashboard-grid">
+        
+        <!-- Funnel -->
+        <div class="glass-card animate-delay-1">
+            <h2 class="section-title">Marketing Conversion Funnel</h2>
+            <p class="section-desc">Analyzing user drop-off from impressions to final conversion events.</p>
+            <div class="chart-container">
+                <img src="charts/funnel.png" alt="Marketing Funnel Chart">
+            </div>
+        </div>
+
+        <!-- ROI by Channel -->
+        <div class="glass-card animate-delay-1">
+            <h2 class="section-title">Average ROI by Channel</h2>
+            <p class="section-desc">Comparison of direct profitability across varying marketing segments.</p>
+            <div class="chart-container">
+                <img src="charts/roi_by_channel.png" alt="ROI by Channel Chart">
+            </div>
+        </div>
+
+        <!-- Spend vs Revenue -->
+        <div class="glass-card full-width animate-delay-2">
+            <h2 class="section-title">Total Spend vs Revenue Generated</h2>
+            <p class="section-desc">Absolute financial return compared to structural spend allocations.</p>
+            <div class="chart-container" style="max-height: 450px; overflow: hidden; display: flex; justify-content: center;">
+                <img src="charts/spend_vs_revenue.png" alt="Spend vs Revenue" style="max-width: 80%;">
+            </div>
+        </div>
+
+        <!-- Month Trend -->
+        <div class="glass-card full-width animate-delay-3">
+            <h2 class="section-title">Monthly ROI Trend (2024 Analysis)</h2>
+            <p class="section-desc">Isolating seasonal impacts and channel efficiency over historical intervals.</p>
+            <div class="chart-container" style="max-height: 450px; overflow: hidden; display: flex; justify-content: center;">
+                <img src="charts/time_series.png" alt="Monthly Trend" style="max-width: 90%;">
+            </div>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="glass-card animate-delay-4">
+            <h2 class="section-title">Segment Performance Matrix</h2>
+            <p class="section-desc">Identifying high-performing Customer Segments within varied Channels.</p>
+            <div class="chart-container">
+                <img src="charts/heatmap.png" alt="Segment Heatmap">
+            </div>
+        </div>
+
+        <!-- CTR vs CVR -->
+        <div class="glass-card animate-delay-4">
+            <h2 class="section-title">Click-Through vs Conversion Rate</h2>
+            <p class="section-desc">Assessing ad engagement against landing page viability efficiency.</p>
+            <div class="chart-container">
+                <img src="charts/ctr_cvr_scatter.png" alt="CTR and CVR Scatter">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Final Recommendation -->
+    <div class="glass-card recommendation-card full-width animate-delay-4" style="margin-bottom: 2rem;">
+        <h2 class="section-title">Executive Summary & Budget Adjustments</h2>
+        <p class="section-desc" style="color: rgba(255,255,255,0.85); font-size: 1.05rem;">
+            Based on the exploratory data analysis, the "Why" behind our current performance is clear: traditional direct channels (Email & Search) are massively outperforming ambient visual channels (Display). The current budget severely misaligns with Return on Investment outputs, dedicating the largest spend to average-performing zones.
+        </p>
+
+        <table class="budget-table">
+            <thead>
+                <tr>
+                    <th>Channel Focus</th>
+                    <th>Average ROI Yield</th>
+                    <th>Current Spend Allocation</th>
+                    <th>Recommended Next QTR</th>
+                    <th>Status Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: 600;">Email</td>
+                    <td><span class="badge-positive">350% Avg</span></td>
+                    <td>10.1%</td>
+                    <td style="color: #6366f1; font-weight: 700;">35.0%</td>
+                    <td>Scale aggressively</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">Search</td>
+                    <td><span class="badge-positive">300% Avg</span></td>
+                    <td>25.4%</td>
+                    <td style="color: #6366f1; font-weight: 700;">25.0%</td>
+                    <td>Maintain stability</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">Influencer</td>
+                    <td><span class="badge-warning">280% Avg</span></td>
+                    <td>21.0%</td>
+                    <td style="color: #6366f1; font-weight: 700;">20.0%</td>
+                    <td>Optimize active partners</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">Social Media</td>
+                    <td><span class="badge-warning">220% Avg</span></td>
+                    <td>28.5%</td>
+                    <td style="color: #6366f1; font-weight: 700;">12.0%</td>
+                    <td>Reduce non-performing spend</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">Display</td>
+                    <td><span class="badge-negative">100% Avg</span></td>
+                    <td>14.9%</td>
+                    <td style="color: #6366f1; font-weight: 700;">8.0%</td>
+                    <td>Shift budget to Email</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
